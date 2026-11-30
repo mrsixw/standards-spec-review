@@ -29,9 +29,17 @@ invent requirements.
   safety, maintainability, and testability concerns. Label generic heuristics as
   judgement rather than policy. A documented repository rule takes precedence
   over a general design heuristic.
-  The user's standing coding standards fill gaps the repository leaves: apply
-  them where no documented repository rule conflicts, and report a breach of
-  them as policy rather than judgement.
+  Always check for magic numbers, even when the repository documents no rule.
+  Report a bare literal whose meaning a reader must guess (exit or status
+  codes, timeouts, retry counts, thresholds, magic strings), and treat a
+  literal that must agree across files (a script's exit code and the CI check
+  that reads it) as material, because the copies drift apart silently. A
+  documented repository rule that requires such a literal wins; report the
+  conflict instead of a finding.
+  The user's standing coding standards also apply, reported as policy rather
+  than judgement. Where the repository leaves discretion, the stricter of the
+  two applies. Where a documented repository rule requires a practice that
+  conflicts with them, the repository rule wins and the conflict is reported.
 - **Specification:** trace each requirement to implementation and tests. Check
   omissions, incorrect behaviour, unsupported scope, and unhandled boundaries.
 
